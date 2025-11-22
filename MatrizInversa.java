@@ -17,7 +17,8 @@ public class MatrizInversa {
             double d = sc.nextDouble();
 
             sc.close();
-                        // Calcular determinante
+
+            // Calcular determinante
             double det = (a * d) - (b * c);
 
             // Verificar si tiene inversa
@@ -34,4 +35,14 @@ public class MatrizInversa {
             double invC = -c / det;
             double invD =  a / det;
 
+            // Escribir archivo de salida
+            FileWriter fw = new FileWriter("salida.txt");
+            fw.write(invA + " " + invB + "\n");
+            fw.write(invC + " " + invD + "\n");
+            fw.close();
 
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}
